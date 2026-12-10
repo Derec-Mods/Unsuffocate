@@ -66,10 +66,10 @@ public class Unsuffocate extends JavaPlugin implements TabCompleter {
         Map<Long, Boolean> safeCache = (fixedTarget == null) ? new HashMap<>(256) : null;
 
         for (Entity e : player.getNearbyEntities(radius, radius, radius)) {
-            if (!(e instanceof LivingEntity le) || le instanceof Player || !le.isInWall()) continue;
+            if (!(e instanceof LivingEntity le) || le instanceof Player || !isSuffocating(le)) continue;
 
             le.setNoDamageTicks(100);
-            AttributeInstance maxHp = le.getAttribute(Attribute.MAX_HEALTH);
+            AttributeInstance maxHp = le.getAttribute(Attribute.GENERIC_MAX_HEALTH);
             if (maxHp != null) le.setHealth(maxHp.getValue());
 
             if (fixedTarget != null) {
@@ -177,6 +177,12 @@ public class Unsuffocate extends JavaPlugin implements TabCompleter {
                 && isOpenAir(world.getType(x, y + 1, z));
         cache.put(key, safe);
         return safe;
+    }
+
+    private static boolean isSuffocating(LivingEntity entity) {
+        Location eye = entity.getEyeLocation();
+        World world = eye.getWorld();
+        return world != null && world.getType(eye.getBlockX(), eye.getBlockY(), eye.getBlockZ()).isOccluding();
     }
 
     private static boolean isOpenAir(Material mat) {
