@@ -1,4 +1,4 @@
-package dev.derex.suffocationteleport;
+package dev.derex.unsoffocate;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,7 +17,7 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public class SuffocationTeleport extends JavaPlugin implements TabCompleter {
+public class Unsoffocate extends JavaPlugin implements TabCompleter {
 
     @Override
     public void onEnable() {
@@ -89,9 +89,9 @@ public class SuffocationTeleport extends JavaPlugin implements TabCompleter {
                 ? "nearest safe spots"
                 : String.format(Locale.ROOT, "(%.1f, %.1f, %.1f)", fixedTarget.getX(), fixedTarget.getY(), fixedTarget.getZ());
 
-        player.sendMessage("§a[SuffocationTeleport] Moved " + moved + " suffocating mob(s) to " + destLabel + " (radius " + radius + ").");
+        player.sendMessage("§a[Unsoffocate] Moved " + moved + " suffocating mob(s) to " + destLabel + " (radius " + radius + ").");
         if (stuck > 0) {
-            player.sendMessage("§e[SuffocationTeleport] " + stuck + " mob(s) had no safe spot within 8 blocks — run §f/unsuffocate " + radius + " me§e.");
+            player.sendMessage("§e[Unsoffocate] " + stuck + " mob(s) had no safe spot within 8 blocks — run §f/unsuffocate " + radius + " me§e.");
         }
         return true;
     }
