@@ -1,13 +1,13 @@
-name: Unsoffocate
+name: Unsuffocate
 version: 1.0.0
-main: dev.derex.unsoffocate.Unsoffocate
+main: dev.derex.unsuffocate.Unsuffocate
 api-version: "1.20"
 description: Scans a radius for suffocating mobs, heals them to full HP with 5s damage immunity, and teleports them asynchronously to the nearest safe 2-block air pocket, your location, or given coordinates with zero background tick overhead.
 commands:
   unsuffocate:
     description: Teleports suffocating mobs in a radius to the nearest safe spot, your location, or coordinates
     usage: /unsuffocate [radius] [me | <x> <y> <z>]
-    permission: unsoffocate.use
+    permission: unsuffocate.use
 permissions:
-  unsoffocate.use:
+  unsuffocate.use:
     default: op
