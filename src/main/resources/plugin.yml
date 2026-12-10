@@ -1,0 +1,12 @@
+name: SuffocationTeleport
+version: 1.0.0
+main: dev.derex.suffocationteleport.SuffocationTeleport
+api-version: "1.20"
+commands:
+  unsuffocate:
+    description: Teleports suffocating mobs in a radius to the nearest safe spot, your location, or coordinates
+    usage: /unsuffocate [radius] [me | <x> <y> <z>]
+    permission: suffocationteleport.use
+permissions:
+  suffocationteleport.use:
+    default: op
